@@ -31,4 +31,4 @@ Oroblanco is a full-stack web development framework built in Ballerina, designed
    * Optimized for real-time apps and high-concurrency API backends.
 7. CLI Tooling:
    * Unified CLI (oroblanco) for backend and frontend scaffolding.
-   * Commands like oroblanco init --frontend next to set up Next.js integration.
+   * Commands like `oroblanco init --frontend next` to set up Next.js integration.
