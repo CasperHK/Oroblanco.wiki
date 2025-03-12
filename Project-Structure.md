@@ -158,7 +158,7 @@ public function submit(http:Caller caller, http:Request req) returns error? {
 }
 ```
 ### Database Model:
-```
+
 Define models in src/app/models/User.bal:
 ```ballerina
 module app.models;
