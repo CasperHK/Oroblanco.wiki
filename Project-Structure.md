@@ -53,7 +53,7 @@ The project structure is designed to separate concerns such as routing, controll
 └── .gitignore
 ```
 ## Folder Breakdown
-1. src/framework/
+### 1. src/framework/
 This is the core of your framework. It contains reusable modules for routing, database access, HTTP handling, and authentication.
 
 core/: Core utilities like service registration, dependency injection, configuration loading, and startup logic.
@@ -64,21 +64,24 @@ database/: Abstraction for database connections, ORM-like features, and migratio
 auth/: Modules for handling authentication (e.g., sessions, tokens, and guards).
 utils/: Helper functions for common tasks like logging, error handling, etc.
 views/: View rendering logic (e.g., templating engine integration).
-2. src/app/
+
+### 2. src/app/
 This directory is for user-defined application logic. It contains controllers, models, services, and custom middleware.
 
 controllers/: Handles HTTP requests and returns responses (e.g., API endpoints or HTML views).
 models/: Represents database models and relationships (if ORM-like functionality is included).
 services/: Business logic and reusable services.
 middleware/: Custom middleware defined by the user.
-3. src/config/
+
+### 3. src/config/
 This folder contains configuration files for the framework and the application.
 
 app.bal: Main application configuration (e.g., environment variables, app name, debug mode).
 database.bal: Database configuration (e.g., connection strings, credentials).
 routes.bal: Route definitions (e.g., mapping URLs to controllers).
 auth.bal: Authentication configuration (e.g., session secrets, token expiration).
-4. src/resources/
+
+### 4. src/resources/
 Resources for the application, such as static assets and view templates.
 
 views/: HTML templates or any templating engine files (e.g., .html or .bal templating).
@@ -98,9 +101,7 @@ Folder Structure in Detail
 src/framework/routing/
 This module would handle routing similar to Laravel's Route class. For example:
 
-ballerina
-
-Copy
+```ballerina
 public function get(string path, function (http:Caller, http:Request) returns error?) {
     // Register a GET route.
 }
@@ -108,12 +109,11 @@ public function get(string path, function (http:Caller, http:Request) returns er
 public function post(string path, function (http:Caller, http:Request) returns error?) {
     // Register a POST route.
 }
-src/framework/database/
+```
+### src/framework/database/
 If you plan to build ORM-like functionality, this module should handle database operations like querying, migrations, and relationships.
 
-ballerina
-
-Copy
+```ballerina
 public function connect(string connectionString) returns error? {
     // Connect to the database.
 }
@@ -121,21 +121,20 @@ public function connect(string connectionString) returns error? {
 public function query(string sql, any... params) returns table<any> | error {
     // Execute SQL queries.
 }
-src/framework/core/
+```
+### src/framework/core/
 Core utilities for initializing and running the framework. Example:
 
-ballerina
-
-Copy
+```ballerina
 public function startApplication() returns error? {
     // Load configuration, initialize services, and start the HTTP server.
 }
-Example Workflow
+```
+
+## Example Workflow
 Routing:
 Define routes in src/config/routes.bal:
-ballerina
-
-Copy
+```ballerina
 import framework.routing;
 import app.controllers.HomeController;
 
@@ -143,11 +142,11 @@ public function initRoutes() {
     routing.get("/", HomeController.index);
     routing.post("/submit", HomeController.submit);
 }
-Controller:
-Create a controller in src/app/controllers/HomeController.bal:
-ballerina
+```
 
-Copy
+### Controller:
+Create a controller in src/app/controllers/HomeController.bal:
+```ballerina
 module app.controllers;
 
 public function index(http:Caller caller, http:Request req) returns error? {
@@ -157,11 +156,11 @@ public function index(http:Caller caller, http:Request req) returns error? {
 public function submit(http:Caller caller, http:Request req) returns error? {
     caller->respond("Form submitted!");
 }
-Database Model:
+```
+### Database Model:
+```
 Define models in src/app/models/User.bal:
-ballerina
-
-Copy
+```ballerina
 module app.models;
 
 public type User record {
@@ -169,4 +168,5 @@ public type User record {
     string name;
     string email;
 };
+```
 This structure ensures modularity, making it easy to scale and maintain. Good luck building your Ballerina framework! Let me know if you need further assistance!
